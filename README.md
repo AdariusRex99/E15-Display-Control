@@ -4,21 +4,24 @@ Play local videos on the **MSI MEG CORELIQUID E15 360** display under Linux. Pre
 
 **1.5.2 English preview** · CachyOS · KDE Plasma · USB `33c3:0e02` · 2240 × 1080
 
-> For fresh installations only. Version 1.5.1 ran on an E15 under CachyOS. The new installer and sleep integration still need testing on physical hardware. Keep existing installations in place.
+[![Download ZIP for CachyOS](download.svg)](https://github.com/AdariusRex99/E15-Display-Control/archive/refs/heads/main.zip)
 
-## Install on CachyOS
+## Quick install on CachyOS
 
-Use a single-user PC with systemd, a graphical authorization agent, sudo, internet access and a standard home directory under `/home` available at boot. Connect one E15 via USB and close other display software.
+**Fresh installations only.** Keep existing installations in place. The new installer and sleep integration still need testing on physical hardware.
 
-1. Choose **Code → Download ZIP** on GitHub and extract the archive.
-2. Open a terminal in the folder containing `install.sh`. Review the scripts before running them.
-3. Run this command as your regular user and approve the package installation when prompted.
+1. Connect the E15 via USB and close other display software. Click **Download ZIP** above and save `E15-Display-Control-main.zip` in `~/Downloads`. Leave it zipped.
+2. Copy the entire line below into your terminal and press Enter. It extracts the ZIP and runs [install.sh](install.sh). Review the script first. Run as your regular user and approve the package and system changes when prompted.
 
 ```bash
-bash install.sh
+cd ~/Downloads && mkdir E15-Setup && python3 -m zipfile -e E15-Display-Control-main.zip E15-Setup && bash E15-Setup/E15-Display-Control-main/install.sh
 ```
 
-Open **E15 Display Control** from the applications menu. Click **Select video**, choose a local file, review the preview and click **Apply**. Approve the service restart if prompted. Playback starts after the first video is applied.
+3. Open **E15 Display Control** from the applications menu. Click **Select video**, choose a local file and click **Apply**. Approve the service restart if prompted.
+
+The command requires Python 3 and stops if `~/Downloads/E15-Setup` already exists. If you extracted the archive yourself, open a terminal in the folder containing `install.sh` and run `bash install.sh` instead. Keep the folder for [uninstallation](#uninstall).
+
+**Requirements** · One E15, a single-user PC with systemd, a graphical authorization agent, sudo, internet access and a standard home directory under `/home` available at boot.
 
 ## Controls
 
