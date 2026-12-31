@@ -10,7 +10,7 @@ Play local videos on the **MSI MEG CORELIQUID E15 360** display under Linux. Pre
 
 **Fresh installations only.** Keep existing installations in place. The new installer and sleep integration still need testing on physical hardware.
 
-1. Connect the E15 via USB and close other display software. Click **Download ZIP** above and save `E15-Display-Control-main.zip` in `~/Downloads`. Leave it zipped.
+1. Click **Download ZIP** above and save `E15-Display-Control-main.zip` in `~/Downloads`. Leave it zipped.
 2. Copy the entire line below into your terminal and press Enter. It extracts the ZIP and runs [install.sh](install.sh). Review the script first. Run as your regular user and approve the package and system changes when prompted.
 
 ```bash
