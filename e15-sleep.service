@@ -1,0 +1,13 @@
+[Unit]
+Description=Pause E15 playback for sleep
+Before=sleep.target
+StopWhenUnneeded=yes
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/systemctl stop msi-e15.service
+ExecStop=/usr/bin/systemctl --no-block start msi-e15.service
+
+[Install]
+WantedBy=sleep.target

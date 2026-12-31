@@ -1,0 +1,20 @@
+[Unit]
+Description=E15 Display Control
+After=local-fs.target
+RequiresMountsFor=@APP@
+ConditionPathExists=@APP@/videos/active/current.mp4
+
+[Service]
+User=@USER@
+WorkingDirectory=@APP@
+ExecStart=/usr/bin/python3 @APP@/player.py @APP@/videos/active/current.mp4
+ExecStopPost=/usr/bin/python3 @APP@/light.py --blank
+TimeoutStopSec=12
+Restart=on-failure
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
