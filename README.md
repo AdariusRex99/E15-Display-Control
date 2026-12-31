@@ -72,6 +72,31 @@ bash uninstall.sh
 
 The script removes the services, USB rule and shortcut. It moves the app directory and videos to a backup in your home directory. Installed system packages remain available.
 
+## Tested on real hardware
+
+Version **1.5.1** played the selected video reliably on the system below. We observed no playback or display control failures during these tests.
+
+| Component | Test system |
+| --- | --- |
+| Display | MSI MEG CORELIQUID E15 360 · 2240 × 1080 · USB `33c3:0e02` |
+| OS | CachyOS x86_64 · Linux 7.4.0-6-cachyos |
+| Desktop | KDE Plasma 6.8.4 · Wayland |
+| Motherboard | ASUS ROG Crosshair X870E Hero BTF |
+| CPU and memory | AMD Ryzen 7 9800X3D · 32 GB DDR5 |
+| GPU | ASUS ROG Astral GeForce RTX 5090 OC BTF |
+
+| Action | Observed behavior |
+| --- | --- |
+| Power on or restart the PC | The selected video started automatically without opening the app. |
+| Put the PC to sleep | The display went black and stayed dark during sleep. |
+| Wake the PC | Video playback resumed automatically. |
+| Shut down the PC | The display went black and stayed dark. |
+| Adjust brightness during playback | The image changed immediately. The setting persisted after a restart. |
+
+The display receives a black frame before sleep and shutdown. We did not measure whether the panel powered off electrically.
+
+**Version 1.5.2** introduces a new installer and sleep integration. The results above cover the original 1.5.1 setup. A fresh 1.5.2 installation still needs an end-to-end hardware test.
+
 ## Test without hardware
 
 With the dependencies installed, run `python test_local.py`. The test generates a local video, checks first use, frame rates, swapping and brightness, and skips systemd and USB access.
